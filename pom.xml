@@ -43,7 +43,7 @@
         <camel-version>4.18.0</camel-version>
         <netex-java-model.version>2.0.16</netex-java-model.version>
         <entur.helpers.version>7.1.0</entur.helpers.version>
-        <guava.version>33.5.0-jre</guava.version>
+        <guava.version>33.7.2-jre</guava.version>
         <geojson-jackson.version>1.14</geojson-jackson.version>
         <commons-compress.version>1.28.0</commons-compress.version>
         <commons-io.version>2.21.0</commons-io.version>
