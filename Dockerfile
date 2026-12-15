@@ -1,9 +1,4 @@
-FROM bellsoft/liberica-openjre-alpine:25.0.5.0.3-5
+FROM gcr.io/distroless/java25-debian13:nonroot@sha256:1824306a43ade0e23658a606e8b6bd4422778a5e5d437cfc7c4035dce32396ca
 WORKDIR /deployments
 COPY target/asag-*-SNAPSHOT.jar asag.jar
-RUN addgroup appuser && adduser --disabled-password appuser --ingroup appuser
-RUN chown -R appuser:appuser /deployments
-USER appuser
-RUN mkdir -p /home/appuser/.ssh \
- && touch /home/appuser/.ssh/known_hosts
-CMD  [ "java", "-jar", "asag.jar"]
+ENTRYPOINT [ "java", "-Xmx1500m", "-Dfile.encoding=UTF-8", "-jar", "asag.jar" ]

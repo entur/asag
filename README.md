@@ -161,7 +161,6 @@ All configuration is injected via environment variables (Kubernetes ConfigMap / 
 | `BLOBSTORE_GCS_CREDENTIAL_PATH` | *(workload identity)* | Path to GCP service account JSON |
 | `MAPBOX_DOWNLOAD_DIRECTORY` | `files/mapbox` | Local working directory for temp files |
 | `TIAMAT_EXPORT_BLOBSTORE_SUBDIRECTORY` | `tiamat/geocoder` | Sub-path within the GCS bucket |
-| `JAVA_OPTIONS` | `-server -Xmx1500m -Dfile.encoding=UTF-8` | JVM flags |
 | `TZ` | `Europe/Oslo` | Container timezone |
 
 ### Production values (from Helm)
@@ -170,30 +169,20 @@ All configuration is injected via environment variables (Kubernetes ConfigMap / 
 BLOBSTORE_GCS_CONTAINER_NAME = ror-kakka-production
 BLOBSTORE_GCS_PROJECT_ID     = ent-kakka-prd
 MAPBOX_TILESET_FILE_NAME     = neon-1287
-MAPBOX_DOWNLOAD_DIRECTORY    = files/tmp/mapbox
+MAPBOX_DOWNLOAD_DIRECTORY    = /tmp/mapbox
 ```
 
 ---
 
 ## Docker
 
-**Base image:** `adoptopenjdk/openjdk11:alpine-jre`
-
-```dockerfile
-FROM adoptopenjdk/openjdk11:alpine-jre
-WORKDIR /deployments
-COPY target/asag-*-SNAPSHOT.jar asag.jar
-RUN addgroup appuser && adduser --disabled-password appuser --ingroup appuser
-RUN chown -R appuser:appuser /deployments
-USER appuser
-CMD java $JAVA_OPTIONS -jar asag.jar
-```
+**Base image:** `gcr.io/distroless/java25-debian13:nonroot`, pinned to its digest. Dependabot opens a PR when the digest changes.
 
 Key points:
-- Minimal Alpine-based JRE image
-- Non-root `appuser` for security
-- No `EXPOSE` — batch job, no inbound ports
-- JVM tuned via `$JAVA_OPTIONS` at runtime
+- No shell and no package manager. The image runs as a non-root user.
+- The JVM flags are in the `ENTRYPOINT`.
+- The working directory is `/tmp/mapbox`, because only `/tmp` is writable.
+- No `EXPOSE`: batch job, no inbound ports
 
 ### Build & run locally
 
@@ -221,8 +210,13 @@ docker run --rm \
 
 While the job is running (look for `Upload: {"tileset":...}` in the logs):
 
+The image has no `tar`, so `kubectl cp` does not work. Start a debug container in the pod, and read the file through `/proc/1/root`:
+
 ```bash
-kubectl cp <pod-name>:/deployments/files/mapbox/<tileset>.geojson .
+kubectl debug <pod-name> -n asag --target=asag --profile=restricted \
+  --image=gcr.io/distroless/java25-debian13:debug-nonroot --container=debugger -- /busybox/sleep 600
+kubectl exec <pod-name> -n asag -c debugger -- \
+  /busybox/cat /proc/1/root/tmp/mapbox/<tileset>.geojson > <tileset>.geojson
 ```
 
 ---
