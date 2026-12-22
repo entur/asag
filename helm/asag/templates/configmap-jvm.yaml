@@ -1,0 +1,14 @@
+# Argument file for java (java @file), from jvm.args and jvm.argsExtra in values.yaml.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.common.app }}-jvm
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: {{ .Values.common.app }}
+    team: {{ .Values.common.team }}
+data:
+  jvm.args: |
+    {{- range concat .Values.jvm.args .Values.jvm.argsExtra }}
+    {{ . }}
+    {{- end }}
