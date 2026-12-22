@@ -26,9 +26,8 @@ common:
       enabled: false
   configmap:
     data:
-      JDK_JAVA_OPTIONS: -server -Xmx1500m -Dfile.encoding=UTF-8 -XX:-UseBASE64Intrinsics
       TZ: Europe/Oslo
-      MAPBOX_DOWNLOAD_DIRECTORY: files/tmp/mapbox
+      MAPBOX_DOWNLOAD_DIRECTORY: /tmp/mapbox
     enabled: true
     toEnv: true
   secrets:
