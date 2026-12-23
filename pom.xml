@@ -40,18 +40,18 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <httpcomponents.version>4.5.14</httpcomponents.version>
-        <camel-version>4.18.0</camel-version>
+        <camel-version>4.24.0</camel-version>
         <netex-java-model.version>2.0.16</netex-java-model.version>
-        <entur.helpers.version>7.1.0</entur.helpers.version>
-        <guava.version>33.5.0-jre</guava.version>
+        <entur.helpers.version>7.5.1</entur.helpers.version>
+        <guava.version>33.8.0-jre</guava.version>
         <geojson-jackson.version>1.14</geojson-jackson.version>
         <commons-compress.version>1.28.0</commons-compress.version>
-        <commons-io.version>2.21.0</commons-io.version>
-        <wiremock-spring-boot.version>4.1.0</wiremock-spring-boot.version>
-        <jaxb-api.version>4.0.5</jaxb-api.version>
-        <jaxb-runtime.version>4.0.5</jaxb-runtime.version>
-        <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
-        <aws-sdk-v2.version>2.42.1</aws-sdk-v2.version>
+        <commons-io.version>2.22.0</commons-io.version>
+        <wiremock-spring-boot.version>4.4.5</wiremock-spring-boot.version>
+        <jaxb-api.version>4.0.6</jaxb-api.version>
+        <jaxb-runtime.version>4.0.10</jaxb-runtime.version>
+        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <aws-sdk-v2.version>2.61.3</aws-sdk-v2.version>
         <mockito.version>5.20.0</mockito.version>
         <logback.version>1.5.32</logback.version>
         <assertj.version>3.27.7</assertj.version>
@@ -89,7 +89,7 @@
             <dependency>
                 <groupId>io.netty</groupId>
                 <artifactId>netty-bom</artifactId>
-                <version>4.1.131.Final</version>
+                <version>4.2.22.Final</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -102,7 +102,7 @@
             <dependency>
                 <groupId>com.squareup.okio</groupId>
                 <artifactId>okio</artifactId>
-                <version>3.16.4</version>
+                <version>3.18.2</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
