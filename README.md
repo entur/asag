@@ -180,7 +180,7 @@ MAPBOX_DOWNLOAD_DIRECTORY    = /tmp/mapbox
 
 Key points:
 - No shell and no package manager. The image runs as a non-root user.
-- The `ENTRYPOINT` reads the JVM flags from the argument file `/etc/application-config/jvm.args`. The chart writes it from `jvm.args` in `helm/asag/values.yaml`.
+- The JVM flags are `JDK_JAVA_OPTIONS` in `helm/asag/values.yaml`. The JVM logs them once at start (`Picked up ...`).
 - The working directory is `/tmp/mapbox`, because only `/tmp` is writable.
 - No `EXPOSE`: batch job, no inbound ports
 
@@ -193,12 +193,8 @@ mvn package -DskipTests
 # Build the image
 docker build -t asag:local .
 
-# The image reads the JVM flags from a file
-echo -Xmx1500m > jvm.args
-
 # Run (minimal example)
 docker run --rm \
-  -v "$PWD/jvm.args:/etc/application-config/jvm.args:ro" \
   -e BLOBSTORE_GCS_CONTAINER_NAME=my-bucket \
   -e BLOBSTORE_GCS_PROJECT_ID=my-project \
   -e BLOBSTORE_GCS_CREDENTIAL_PATH=/creds/sa.json \
